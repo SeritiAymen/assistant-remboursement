@@ -1,0 +1,40 @@
+[V1]
+debut = 2025-01-01
+article_plafond = "3"
+article_seances = "4"
+
+[V1.Essentielle]
+plafond = "30.00"
+max_seances = 3
+prestations = ['osteopathie', 'acupuncture']
+
+[V1.Confort]
+plafond = "40.00"
+max_seances = 5
+prestations=['osteopathie', 'acupuncture', 'chiropraxie']
+
+[V1.Premium]
+plafond = "50.00"
+max_seances = 8
+prestations = ['osteopathie', 'acupuncture', 'chiropraxie']
+
+[V2]
+debut = 2026-01-01
+article_plafond = "3"
+article_seances = "4"
+
+[V2.Essentielle]
+plafond = "35.00"
+max_seances = 3
+prestations = ['osteopathie', 'acupuncture']
+
+[V2.Confort]
+plafond = "45.00"
+max_seances = 4
+prestations = ['osteopathie', 'acupuncture', 'chiropraxie']
+
+[V2.Premium]
+plafond = "55.00"
+max_seances = 10
+prestations = ['osteopathie', 'acupuncture', 'chiropraxie']
+

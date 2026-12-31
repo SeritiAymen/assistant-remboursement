@@ -1,0 +1,70 @@
+services:
+  db-dev:                          # nom du service
+    image: postgres:18             # quoi lancer
+    restart: unless-stopped        # redémarre avec le serveur
+    environment:                   # lu à la première création de la base
+      POSTGRES_USER: ${DB_DEV_ADMIN_USER}
+      POSTGRES_PASSWORD: ${DB_DEV_ADMIN_PASSWORD}
+      POSTGRES_DB: edc_dev
+    ports:
+      - "${DB_HOST}:5432:5432"     # adresse : port du serveur : port conteneur
+    volumes:
+      - data-dev:/var/lib/postgresql   # les données survivent au conteneur
+  db-test:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_TEST_ADMIN_USER}
+      POSTGRES_PASSWORD: ${DB_TEST_ADMIN_PASSWORD}
+      POSTGRES_DB: edc_test
+    ports:
+      - "${DB_HOST}:5433:5432"
+    volumes:
+      - data-test:/var/lib/postgresql
+
+  db-recette:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_RECETTE_ADMIN_USER}
+      POSTGRES_PASSWORD: ${DB_RECETTE_ADMIN_PASSWORD}
+      POSTGRES_DB: edc_recette
+    ports:
+      - "${DB_HOST}:5434:5432"
+    volumes:
+      - data-recette:/var/lib/postgresql
+
+  # L'application : démarrée seulement avec « --profile app ».
+  api:
+    profiles: [app]
+    build: .                        # fabrique l'image avec le Dockerfile
+    image: edc:dev
+    depends_on: [db-dev]
+    environment:
+      DB_HOST: db-dev               # entre conteneurs, on s'appelle par le nom du service
+      DB_DEV_APP_PASSWORD: ${DB_DEV_APP_PASSWORD}
+      EDC_JETONS: ${EDC_JETONS:-}
+      EDC_OLLAMA: http://host.docker.internal:11434    # Ollama tourne sur le PC
+    extra_hosts:
+      - "host.docker.internal:host-gateway"            # même nom sous Linux sans Docker Desktop
+    ports:
+      - "127.0.0.1:${EDC_PORT_API:-8000}:8000"
+    volumes:
+      - depots:/app/data/depots     # les PDF déposés survivent au conteneur
+
+  ui:
+    profiles: [app]
+    image: edc:dev                  # la même image, avec une autre commande
+    depends_on: [api]
+    command: ["/app/.venv/bin/streamlit", "run", "ui/app.py", "--server.address", "0.0.0.0", "--server.headless", "true"]
+    environment:
+      EDC_API: http://api:8000
+    ports:
+      - "127.0.0.1:${EDC_PORT_UI:-8501}:8501"
+
+
+volumes:
+  depots:
+  data-dev:                        # déclaration du volume
+  data-test:
+  data-recette:

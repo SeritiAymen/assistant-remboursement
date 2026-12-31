@@ -1,0 +1,37 @@
+name: CI
+
+on:                      # quand la lancer
+  push:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read         # la CI lit le code, sans pouvoir le modifier
+
+jobs:
+  controles:
+    runs-on: ubuntu-latest     # une machine neuve à chaque fois
+    services:
+      postgres:                  # base jetable, détruite après la CI
+        image: postgres:18
+        env:
+          POSTGRES_USER: migrateur
+          POSTGRES_PASSWORD: ci_jetable
+          POSTGRES_DB: edc_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U migrateur -d edc_test"
+          --health-interval 5s
+          --health-retries 10
+    env:
+      DB_HOST: localhost
+      DB_TEST_MIGRATEUR_PASSWORD: ci_jetable
+    steps:
+      - uses: actions/checkout@v7          # récupère ton code
+      - uses: astral-sh/setup-uv@v10.4.2   # installe uv
+      - run: uv sync --locked              # échoue si uv.lock n'est pas à jour
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -q
+      - run: docker build -t edc:dev .

@@ -1,0 +1,21 @@
+id,nom,prestations,agree
+P001,Alix Morvan,osteopathie,oui
+P002,Camille Besson,osteopathie,oui
+P003,Noa Lemaire,osteopathie,oui
+P004,Sacha Perrin,osteopathie,oui
+P005,Lou Garnier,osteopathie,oui
+P006,Charlie Renaud,osteopathie,oui
+P007,Eden Marchal,acupuncture,oui
+P008,Maé Collin,acupuncture,oui
+P009,Yaël Roussel,acupuncture,oui
+P010,Andréa Picard,acupuncture,oui
+P011,Sam Delorme,chiropraxie,oui
+P012,Claude Vasseur,chiropraxie,oui
+P013,Dominique Aubry,chiropraxie,oui
+P014,Morgan Tessier,chiropraxie,oui
+P015,Ange Barbier,osteopathie;chiropraxie,oui
+P016,Robin Lacombe,osteopathie;chiropraxie,oui
+P017,Swann Ferrand,osteopathie;acupuncture,oui
+P018,Alex Guillot,osteopathie,non
+P019,Jessy Meunier,acupuncture,non
+P020,Mika Chauvin,chiropraxie,non

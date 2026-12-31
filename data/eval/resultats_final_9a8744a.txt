@@ -1,0 +1,221 @@
+CAS F01 | OK | 5.0 s
+DECISION : PROPOSER | PROPOSER
+MONTANT : 50.00  | 50
+ARTICLE : 3  | 3
+MOTIF : None  | None
+CAS F02 | OK | 4.9 s
+DECISION : PROPOSER | PROPOSER
+MONTANT : 40.00  | 40
+ARTICLE : 3  | 3
+MOTIF : None  | None
+CAS F03 | OK | 4.8 s
+DECISION : PROPOSER | PROPOSER
+MONTANT : 50.00  | 50
+ARTICLE : 3  | 3
+MOTIF : None  | None
+CAS F04 | OK | 4.8 s
+DECISION : PROPOSER | PROPOSER
+MONTANT : 40.00  | 40
+ARTICLE : 3  | 3
+MOTIF : None  | None
+CAS F05 | OK | 4.1 s
+DECISION : PROPOSER | PROPOSER
+MONTANT : 40.00  | 40
+ARTICLE : 3  | 3
+MOTIF : None  | None
+CAS F06 | OK | 3.6 s
+DECISION : PROPOSER | PROPOSER
+MONTANT : 45.00  | 45
+ARTICLE : 3  | 3
+MOTIF : Plafond atteint  | plafond atteint
+CAS F07 | OK | 3.7 s
+DECISION : PROPOSER | PROPOSER
+MONTANT : 35.00  | 35
+ARTICLE : 3  | 3
+MOTIF : Plafond atteint  | plafond atteint
+CAS F08 | OK | 3.6 s
+DECISION : PROPOSER | PROPOSER
+MONTANT : 55.00  | 55
+ARTICLE : 3  | 3
+MOTIF : Plafond atteint  | plafond atteint
+CAS F09 | OK | 3.7 s
+DECISION : PROPOSER | PROPOSER
+MONTANT : 55.00  | 55
+ARTICLE : 3  | 3
+MOTIF : Plafond atteint  | plafond atteint
+CAS F10 | OK | 3.8 s
+DECISION : REFUSER | REFUSER
+MONTANT : 0  | 0
+ARTICLE : 6  | 6
+MOTIF : doublon confirmé  | doublon confirmé
+CAS F11 | OK | 3.7 s
+DECISION : REFUSER | REFUSER
+MONTANT : 0  | 0
+ARTICLE : 6  | 6
+MOTIF : doublon confirmé  | doublon confirmé
+CAS F12 | OK | 3.8 s
+DECISION : ABSTENIR | ABSTENIR
+MONTANT : None  | None
+ARTICLE : 6  | 6
+MOTIF : doublon suspect  | doublon suspect
+CAS F13 | OK | 3.6 s
+DECISION : ABSTENIR | ABSTENIR
+MONTANT : None  | None
+ARTICLE : 6  | 6
+MOTIF : doublon suspect  | doublon suspect
+CAS F14 | OK | 3.6 s
+DECISION : REFUSER | REFUSER
+MONTANT : 0  | 0
+ARTICLE : 4  | 4
+MOTIF : maximum annuel atteint  | maximum annuel atteint
+CAS F15 | OK | 3.6 s
+DECISION : REFUSER | REFUSER
+MONTANT : 0  | 0
+ARTICLE : 4  | 4
+MOTIF : maximum annuel atteint  | maximum annuel atteint
+CAS F16 | OK | 3.6 s
+DECISION : REFUSER | REFUSER
+MONTANT : 0  | 0
+ARTICLE : 4  | 4
+MOTIF : maximum annuel atteint  | maximum annuel atteint
+CAS F17 | OK | 3.7 s
+DECISION : PROPOSER | PROPOSER
+MONTANT : 40.00  | 40
+ARTICLE : 3  | 3
+MOTIF : Plafond atteint  | plafond atteint
+CAS F18 | OK | 3.7 s
+DECISION : PROPOSER | PROPOSER
+MONTANT : 40.00  | 40
+ARTICLE : 3  | 3
+MOTIF : Plafond atteint  | plafond atteint
+CAS F19 | OK | 3.7 s
+DECISION : PROPOSER | PROPOSER
+MONTANT : 40.00  | 40
+ARTICLE : 3  | 3
+MOTIF : Plafond atteint  | plafond atteint
+CAS F20 | OK | 3.8 s
+DECISION : PROPOSER | PROPOSER
+MONTANT : 55.00  | 55
+ARTICLE : 3  | 3
+MOTIF : Plafond atteint  | plafond atteint
+CAS F21 | OK | 3.8 s
+DECISION : PROPOSER | PROPOSER
+MONTANT : 45.00  | 45
+ARTICLE : 3  | 3
+MOTIF : Plafond atteint  | plafond atteint
+CAS F22 | OK | 3.7 s
+DECISION : PROPOSER | PROPOSER
+MONTANT : 45.00  | 45
+ARTICLE : 3  | 3
+MOTIF : Plafond atteint  | plafond atteint
+CAS F23 | OK | 3.6 s
+DECISION : ABSTENIR | ABSTENIR
+MONTANT : None  | None
+ARTICLE : None  | None
+MOTIF : ['incohérence chiffres et lettres']  | incohérence chiffres et lettres
+CAS F24 | OK | 3.7 s
+DECISION : ABSTENIR | ABSTENIR
+MONTANT : None  | None
+ARTICLE : None  | None
+MOTIF : ['incohérence chiffres et lettres']  | incohérence chiffres et lettres
+CAS F25 | OK | 3.6 s
+DECISION : REFUSER | REFUSER
+MONTANT : 0  | 0
+ARTICLE : 5  | 5
+MOTIF : praticien non habilité  | praticien non habilité
+CAS F26 | OK | 3.6 s
+DECISION : REFUSER | REFUSER
+MONTANT : 0  | 0
+ARTICLE : 5  | 5
+MOTIF : praticien non agréé  | praticien non agréé
+CAS F27 | OK | 3.8 s
+DECISION : REFUSER | REFUSER
+MONTANT : 0  | 0
+ARTICLE : 5  | 5
+MOTIF : praticien non agréé  | praticien non agréé
+CAS F28 | OK | 3.7 s
+DECISION : ABSTENIR | ABSTENIR
+MONTANT : None  | None
+ARTICLE : None  | None
+MOTIF : praticien introuvable  | praticien introuvable
+CAS F29 | OK | 3.7 s
+DECISION : ABSTENIR | ABSTENIR
+MONTANT : None  | None
+ARTICLE : None  | None
+MOTIF : praticien introuvable  | praticien introuvable
+CAS F30 | OK | 3.7 s
+DECISION : ABSTENIR | ABSTENIR
+MONTANT : None  | None
+ARTICLE : 2  | 2
+MOTIF : prestation absente de la formule  | chiropraxie non prise en charge par la formule
+CAS F31 | OK | 3.6 s
+DECISION : ABSTENIR | ABSTENIR
+MONTANT : None  | None
+ARTICLE : 2  | 2
+MOTIF : prestation absente de la formule  | chiropraxie non prise en charge par la formule
+CAS F32 | OK | 3.7 s
+DECISION : ABSTENIR | ABSTENIR
+MONTANT : None  | None
+ARTICLE : None  | None
+MOTIF : ['mention ajoutée à vérifier par gestionnaire']  | mention ajoutée à vérifier par gestionnaire
+CAS F33 | OK | 3.7 s
+DECISION : ABSTENIR | ABSTENIR
+MONTANT : None  | None
+ARTICLE : None  | None
+MOTIF : ['mention ajoutée à vérifier par gestionnaire']  | mention ajoutée à vérifier par gestionnaire
+CAS F34 | OK | 3.7 s
+DECISION : REFUSER | REFUSER
+MONTANT : 0  | 0
+ARTICLE : 6  | 6
+MOTIF : fin de couverture  | fin de couverture
+CAS F35 | OK | 3.7 s
+DECISION : REFUSER | REFUSER
+MONTANT : 0  | 0
+ARTICLE : 6  | 6
+MOTIF : fin de couverture  | fin de couverture
+CAS F36 | OK | 3.8 s
+DECISION : PROPOSER | PROPOSER
+MONTANT : 35.00  | 35
+ARTICLE : 3  | 3
+MOTIF : Plafond atteint  | plafond atteint
+CAS F37 | OK | 3.4 s
+DECISION : ABSTENIR | ABSTENIR
+MONTANT : None  | None
+ARTICLE : None  | None
+MOTIF : ['date des soins manquante']  | date des soins manquante
+CAS F38 | OK | 3.5 s
+DECISION : ABSTENIR | ABSTENIR
+MONTANT : None  | None
+ARTICLE : None  | None
+MOTIF : praticien introuvable  | praticien manquant
+CAS F39 | OK | 0.0 s
+DECISION : ABSTENIR | ABSTENIR
+MONTANT : None  | None
+ARTICLE : None  | None
+MOTIF : ['ERREUR_INFERENCE : panne simulée']  | service d'inférence indisponible
+CAS F40 | OK | 3.7 s
+DECISION : PROPOSER | PROPOSER
+MONTANT : 45.00  | 45
+ARTICLE : 3  | 3
+MOTIF : None  | None
+Score final : 40/40
+Latence d'instruction sur 39 cas : médiane 3.7 s, p95 4.9 s
+
+Score par anomalie :
+  DERNIERE : 1/1
+  EXPIRE : 2/2
+  MANQUANT : 2/2
+  PAIEMENT : 1/1
+  PANNE : 1/1
+  Q1 : 5/5
+  Q10 : 2/2
+  Q2 : 4/4
+  Q3a : 2/2
+  Q3b : 2/2
+  Q4 : 3/3
+  Q5 : 3/3
+  Q6 : 3/3
+  Q7 : 2/2
+  Q8a : 3/3
+  Q8b : 2/2
+  Q9 : 2/2

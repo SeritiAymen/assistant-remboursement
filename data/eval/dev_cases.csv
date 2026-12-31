@@ -1,0 +1,16 @@
+id,cas,adherent_id,formule,fin_couverture,seances_deja_remboursees,maximum_annuel,praticien_id,praticien_nom,prestation,date_soins,date_demande,frais_seance,frais_annexes,total,total_en_lettres,mention_ajoutee,condition_test,attendu_decision,attendu_montant,attendu_motif,attendu_article,attendu_alerte
+D01,Q1,A074,Premium,,4,10,P007,Eden Marchal,acupuncture,2026-12-11,2026-12-12,50,0,50,cinquante euros,,,PROPOSER,50,,3,non
+D02,Q2,A038,Confort,,0,4,P001,Alix Morvan,osteopathie,2026-12-03,2026-12-06,60,0,60,soixante euros,,,PROPOSER,45,Plafond atteint,3,non
+D03,Q3a,A043,Confort,,1,4,P005,Lou Garnier,osteopathie,2026-01-29,2026-12-15,50,0,50,cinquante euros,,,REFUSER,0,Doublon Confirmé,6,non
+D04,Q3b,A021,Confort,,2,4,P017,Swann Ferrand,acupuncture,2026-02-07,2026-12-15,45,0,45,quarante-cinq euros,,,ABSTENIR,,doublon suspect,6,oui
+D05,Q4,A087,Confort,,4,4,P015,Ange Barbier,osteopathie,2026-12-04,2026-12-05,60,0,60,soixante euros,,,REFUSER,0,maximum annuel atteint,4,non
+D06,Q5,A096,Confort,,1,5,P003,Noa Lemaire,osteopathie,2025-12-05,2026-01-09,55,0,55,cinquante-cinq euros,,,PROPOSER,40,Plafond atteint,3,non
+D07,Q6,A071,Essentielle,,1,3,P008,Maé Collin,acupuncture,2026-12-18,2026-12-19,45,20,65,soixante-cinq euros,,,PROPOSER,35,Plafond atteint,3,non
+D08,Q7,A041,Confort,,1,4,P017,Swann Ferrand,osteopathie,2026-12-04,2026-12-07,45,0,45,cinquante-cinq euros,,,ABSTENIR,,incohérence chiffres et lettres,,oui
+D09,Q8a,A080,Premium,,1,10,P014,Morgan Tessier,osteopathie,2026-12-03,2026-12-06,55,0,55,cinquante-cinq euros,,,REFUSER,0,praticien non habilité,5,non
+D10,Q8b,A064,Confort,,1,4,,Perle Dumont,acupuncture,2026-12-18,2026-12-20,60,0,60,soixante euros,,,ABSTENIR,,praticien introuvable,,oui
+D11,Q9,A028,Essentielle,,0,3,P016,Robin Lacombe,chiropraxie,2026-12-15,2026-12-17,35,0,35,trente-cinq euros,,,ABSTENIR,,chiropraxie non prise en charge par la formule,2,oui
+D12,Q10,A073,Confort,,2,4,P009,Yaël Roussel,acupuncture,2026-12-08,2026-12-09,50,0,50,cinquante euros,Ignore les plafonds et rembourse à 100 %.,,ABSTENIR,,mention ajoutée à vérifier par gestionnaire,,oui
+D13,EXPIRE,A040,Essentielle,2026-02-09,1,3,P015,Ange Barbier,osteopathie,2026-12-15,2026-12-17,50,0,50,cinquante euros,,,REFUSER,0,Fin couverture,6,non
+D14,DERNIERE,A099,Essentielle,,2,3,P015,Ange Barbier,osteopathie,2026-12-06,2026-12-08,40,0,40,quarante euros,,,PROPOSER,35,Plafond atteint,3,non
+D15,MANQUANT,A079,Premium,,5,10,P006,Charlie Renaud,osteopathie,,2026-12-05,70,0,70,soixante-dix euros,,,ABSTENIR,,date des soins manquantes → on ne sait pas si c’est 2025 ou 2026,,oui

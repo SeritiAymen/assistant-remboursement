@@ -1,0 +1,9 @@
+# Rien n'est envoyé à Docker, sauf ce qui est autorisé ci-dessous.
+*
+!pyproject.toml
+!uv.lock
+!src
+!data/contracts
+!ui
+!.streamlit/config.toml
+**/__pycache__

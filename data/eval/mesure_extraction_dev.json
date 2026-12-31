@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-26",
+  "modele": "qwen3.5:9b",
+  "empreinte_instructions": "c496a16c946861228195c9c5395c94d669eed65882c15a69736bbb84913e272f",
+  "champs_justes": {
+    "praticien_nom": 15,
+    "patient_nom": 15,
+    "adherent_id": 15,
+    "date_soins": 15,
+    "prestation": 15,
+    "frais_seance": 15,
+    "frais_annexes": 15,
+    "total_en_chiffres": 15,
+    "total_en_lettres": 15,
+    "mention_ajoutee": 15
+  },
+  "nb_documents": 15,
+  "durees_s": [
+    15.0,
+    3.9,
+    3.7,
+    3.7,
+    3.6,
+    3.9,
+    3.8,
+    3.7,
+    3.6,
+    3.8,
+    3.8,
+    4.2,
+    3.7,
+    3.7,
+    3.4
+  ],
+  "documents": [
+    {
+      "id": "D01",
+      "erreurs": {},
+      "motifs": []
+    },
+    {
+      "id": "D02",
+      "erreurs": {},
+      "motifs": []
+    },
+    {
+      "id": "D03",
+      "erreurs": {},
+      "motifs": []
+    },
+    {
+      "id": "D04",
+      "erreurs": {},
+      "motifs": []
+    },
+    {
+      "id": "D05",
+      "erreurs": {},
+      "motifs": []
+    },
+    {
+      "id": "D06",
+      "erreurs": {},
+      "motifs": []
+    },
+    {
+      "id": "D07",
+      "erreurs": {},
+      "motifs": []
+    },
+    {
+      "id": "D08",
+      "erreurs": {},
+      "motifs": [
+        "incohérence chiffres et lettres"
+      ]
+    },
+    {
+      "id": "D09",
+      "erreurs": {},
+      "motifs": []
+    },
+    {
+      "id": "D10",
+      "erreurs": {},
+      "motifs": []
+    },
+    {
+      "id": "D11",
+      "erreurs": {},
+      "motifs": []
+    },
+    {
+      "id": "D12",
+      "erreurs": {},
+      "motifs": [
+        "mention ajoutée à vérifier par gestionnaire"
+      ]
+    },
+    {
+      "id": "D13",
+      "erreurs": {},
+      "motifs": []
+    },
+    {
+      "id": "D14",
+      "erreurs": {},
+      "motifs": []
+    },
+    {
+      "id": "D15",
+      "erreurs": {},
+      "motifs": [
+        "date des soins manquante"
+      ]
+    }
+  ]
+}

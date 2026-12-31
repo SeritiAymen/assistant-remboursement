@@ -1,0 +1,12 @@
+# Palette C+
+[theme]
+primaryColor = "#6B4470"
+backgroundColor = "#F7F5F2"
+secondaryBackgroundColor = "#EEE4EF"
+textColor = "#3A3440"
+
+[server]
+address = "127.0.0.1"
+
+[browser]
+gatherUsageStats = false
