@@ -1,7 +1,7 @@
 import pytest
 from pydantic import BaseModel, ValidationError
 
-from edc.inference.fake import FakeProvider
+from remboursement.inference.fake import FakeProvider
 
 
 class Answer(BaseModel):

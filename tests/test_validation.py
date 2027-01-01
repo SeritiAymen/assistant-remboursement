@@ -7,14 +7,14 @@ import pytest
 from sqlalchemy import func, select, text
 from sqlalchemy.exc import DBAPIError
 
-from edc.checks.models import Praticien, Remboursement
-from edc.extraction.models import Justificatif
-from edc.rules.pricing import load_pricing
-from edc.workflow.enregistrement import enregistrer
-from edc.workflow.journal import ConflictError, Dossier, transition
-from edc.workflow.pipeline import Resultat, proposer
-from edc.workflow.states import EtatDossier
-from edc.workflow.validation import (
+from remboursement.checks.models import Praticien, Remboursement
+from remboursement.extraction.models import Justificatif
+from remboursement.rules.pricing import load_pricing
+from remboursement.workflow.enregistrement import enregistrer
+from remboursement.workflow.journal import ConflictError, Dossier, transition
+from remboursement.workflow.pipeline import Resultat, proposer
+from remboursement.workflow.states import EtatDossier
+from remboursement.workflow.validation import (
     DecisionError,
     HabilitationError,
     Paiement,

@@ -32,4 +32,4 @@ RUN mkdir -p data/depots && chown appuser data/depots
 USER appuser
 
 # au démarrage, lancer l'API
-CMD ["/app/.venv/bin/uvicorn", "edc.api.app:app", "--host", "0.0.0.0"]
+CMD ["/app/.venv/bin/uvicorn", "remboursement.api.app:app", "--host", "0.0.0.0"]

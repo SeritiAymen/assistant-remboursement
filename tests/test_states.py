@@ -1,6 +1,6 @@
 import pytest
 
-from edc.workflow.states import EtatDossier, changer_etat
+from remboursement.workflow.states import EtatDossier, changer_etat
 
 
 def test_passage_autorise():

@@ -2,14 +2,14 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
-from edc.workflow.journal import (
+from remboursement.workflow.journal import (
     Audit,
     ConflictError,
     Dossier,
     creer_dossier,
     transition,
 )
-from edc.workflow.states import EtatDossier
+from remboursement.workflow.states import EtatDossier
 
 
 def lignes(session):

@@ -72,6 +72,51 @@ wheels = [
 ]
 
 [[package]]
+name = "assistant-remboursement"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "alembic" },
+    { name = "fastapi" },
+    { name = "httpx" },
+    { name = "num2words" },
+    { name = "psycopg", extra = ["binary"] },
+    { name = "pydantic" },
+    { name = "pypdf" },
+    { name = "python-multipart" },
+    { name = "sqlalchemy" },
+    { name = "streamlit" },
+    { name = "uvicorn" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "alembic", specifier = ">=1.20.1" },
+    { name = "fastapi", specifier = ">=0.170.4" },
+    { name = "httpx", specifier = ">=0.29.0" },
+    { name = "num2words", specifier = ">=0.5.14" },
+    { name = "psycopg", extras = ["binary"], specifier = ">=3.3.10" },
+    { name = "pydantic", specifier = ">=2.14.4" },
+    { name = "pypdf", specifier = ">=7.4.2" },
+    { name = "python-multipart", specifier = ">=0.0.37" },
+    { name = "sqlalchemy", specifier = ">=2.1.10" },
+    { name = "streamlit", specifier = ">=1.69.0" },
+    { name = "uvicorn", specifier = ">=0.58.0" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest", specifier = ">=9.2.0" },
+    { name = "ruff", specifier = ">=0.17.8" },
+]
+
+[[package]]
 name = "attrs"
 version = "26.1.0"
 source = { registry = "https://pypi.org/simple" }
@@ -227,51 +272,6 @@ name = "docopt"
 version = "0.6.2"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/a2/55/8f8cab2afd404cf578136ef2cc5dfb50baa1761b68c9da1fb1e4eed343c9/docopt-0.6.2.tar.gz", hash = "sha256:49b3a825280bd66b3aa83585ef59c4a8c82f2c8a522dbe754a8bc8d08c85c491", size = 25901, upload-time = "2014-06-16T11:18:57.406Z" }
-
-[[package]]
-name = "enterprise-data-copilot"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "alembic" },
-    { name = "fastapi" },
-    { name = "httpx" },
-    { name = "num2words" },
-    { name = "psycopg", extra = ["binary"] },
-    { name = "pydantic" },
-    { name = "pypdf" },
-    { name = "python-multipart" },
-    { name = "sqlalchemy" },
-    { name = "streamlit" },
-    { name = "uvicorn" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pytest" },
-    { name = "ruff" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "alembic", specifier = ">=1.20.1" },
-    { name = "fastapi", specifier = ">=0.170.4" },
-    { name = "httpx", specifier = ">=0.29.0" },
-    { name = "num2words", specifier = ">=0.5.14" },
-    { name = "psycopg", extras = ["binary"], specifier = ">=3.3.10" },
-    { name = "pydantic", specifier = ">=2.14.4" },
-    { name = "pypdf", specifier = ">=7.4.2" },
-    { name = "python-multipart", specifier = ">=0.0.37" },
-    { name = "sqlalchemy", specifier = ">=2.1.10" },
-    { name = "streamlit", specifier = ">=1.69.0" },
-    { name = "uvicorn", specifier = ">=0.58.0" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=9.2.0" },
-    { name = "ruff", specifier = ">=0.17.8" },
-]
 
 [[package]]
 name = "fastapi"

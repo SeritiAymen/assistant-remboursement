@@ -17,11 +17,11 @@ jobs:
         env:
           POSTGRES_USER: migrateur
           POSTGRES_PASSWORD: ci_jetable
-          POSTGRES_DB: edc_test
+          POSTGRES_DB: remb_test
         ports:
           - 5433:5432
         options: >-
-          --health-cmd "pg_isready -U migrateur -d edc_test"
+          --health-cmd "pg_isready -U migrateur -d remb_test"
           --health-interval 5s
           --health-retries 10
     env:
@@ -34,4 +34,4 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest -q
-      - run: docker build -t edc:dev .
+      - run: docker build -t remboursement:dev .

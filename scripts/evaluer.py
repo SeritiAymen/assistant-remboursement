@@ -12,13 +12,13 @@ from charger_donnees import FICHIERS, lire
 from sqlalchemy import URL, create_engine, select
 from sqlalchemy.orm import Session
 
-from edc.extraction.extract import extract
-from edc.inference.errors import ProviderUnavailableError
-from edc.inference.ollama import OllamaProvider
-from edc.rules.pricing import load_pricing
-from edc.workflow.enregistrement import enregistrer
-from edc.workflow.pipeline import controler, proposer
-from edc.workflow.validation import DecisionError, payer
+from remboursement.extraction.extract import extract
+from remboursement.inference.errors import ProviderUnavailableError
+from remboursement.inference.ollama import OllamaProvider
+from remboursement.rules.pricing import load_pricing
+from remboursement.workflow.enregistrement import enregistrer
+from remboursement.workflow.pipeline import controler, proposer
+from remboursement.workflow.validation import DecisionError, payer
 
 DEV_CASES = Path(__file__).parents[1] / "data" / "eval" / "dev_cases.csv"
 JUSTIFICATIFS = Path(__file__).parents[1] / "data" / "justificatifs" / "dev"
@@ -76,7 +76,7 @@ def main():
         password=os.environ["DB_TEST_APP_PASSWORD"],
         host=os.environ["DB_HOST"],
         port=5433,
-        database="edc_test",
+        database="remb_test",
     )
     engine = create_engine(url)
     eval_cases = lire_eval(args.cases)

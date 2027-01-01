@@ -10,7 +10,7 @@ Un gestionnaire reçoit une facture de soins en PDF. Il doit savoir si elle est 
 
 ```mermaid
 flowchart LR
-    G["Gestionnaire"] -->|dépose, lit, décide| S["Enterprise Data Copilot"]
+    G["Gestionnaire"] -->|dépose, lit, décide| S["Assistant de remboursement"]
     F["Facture PDF<br/>source non fiable"] -.-> S
     S -->|texte de la facture| M["Modèle local"]
     M -->|champs structurés| S
@@ -25,7 +25,7 @@ flowchart LR
     G["Gestionnaire"] --> UI["Interface<br/>Streamlit"]
     UI -->|HTTP| API["API<br/>FastAPI"]
     CLI["Ligne de commande"] --> WF
-    API --> WF["Logique métier<br/>paquet edc"]
+    API --> WF["Logique métier<br/>paquet remboursement"]
     WF -->|HTTP| OL["Ollama"]
     WF -->|compte app| DB[("PostgreSQL")]
 ```
@@ -34,7 +34,7 @@ flowchart LR
 |---|---|---|
 | Interface | Déposer, consulter, décider | Accéder à la base |
 | API | Vérifier la demande et le jeton, ouvrir la transaction | Appliquer les règles |
-| Paquet `edc` | Extraire, contrôler, calculer, enregistrer | |
+| Paquet `remboursement` | Extraire, contrôler, calculer, enregistrer | |
 | Ollama | Exécuter le modèle `qwen3.5:9b` | Calculer un montant |
 | PostgreSQL | Conserver les données et refuser les écritures interdites | |
 
@@ -110,7 +110,7 @@ Les règles essentielles sont répétées dans la base, par des contraintes et d
 
 | Compte PostgreSQL | Droits |
 |---|---|
-| `edc_admin` | Administration, à l'installation seulement |
+| `remb_admin` | Administration, à l'installation seulement |
 | `migrateur` | Crée et modifie les tables |
 | `app` | Lit et écrit les données ; utilisé par l'application |
 

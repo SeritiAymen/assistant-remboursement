@@ -3,7 +3,7 @@ import unicodedata
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from edc.checks.models import Adherent, Praticien
+from remboursement.checks.models import Adherent, Praticien
 
 
 def trouver_praticien(session: Session, nom: str) -> str | None:

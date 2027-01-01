@@ -12,8 +12,8 @@ from pathlib import Path
 import pytest
 from sqlalchemy.orm import Session
 
-from edc.rules.pricing import load_pricing
-from edc.workflow.assessment import instruire
+from remboursement.rules.pricing import load_pricing
+from remboursement.workflow.assessment import instruire
 
 ROOT = Path(__file__).parents[1]
 
@@ -51,7 +51,7 @@ def charger_referentiel(session):
 
 @pytest.fixture(scope="module")
 def referentiel(engine):
-    """Session sur `edc_test` avec les données fictives, annulées à la fin."""
+    """Session sur `remb_test` avec les données fictives, annulées à la fin."""
     with engine.connect() as connection:
         transaction = connection.begin()
         with Session(connection, join_transaction_mode="create_savepoint") as session:

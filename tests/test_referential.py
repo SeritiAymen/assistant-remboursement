@@ -2,8 +2,8 @@ from datetime import date
 
 import pytest
 
-from edc.checks.models import Adherent, Praticien
-from edc.checks.referential import trouver_adherent, trouver_praticien
+from remboursement.checks.models import Adherent, Praticien
+from remboursement.checks.referential import trouver_adherent, trouver_praticien
 
 
 def test_un_seul_praticien(session):

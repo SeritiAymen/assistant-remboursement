@@ -1,4 +1,4 @@
-# Enterprise Data Copilot
+# Assistant de remboursement
 
 Assistant de remboursement pour les médecines douces (ostéopathie, acupuncture, chiropraxie). Il lit une facture en PDF, applique le contrat de l'adhérent et propose un remboursement à un gestionnaire.
 
@@ -31,7 +31,7 @@ flowchart LR
 
 | Dossier | Contenu |
 |---|---|
-| `src/edc/` | `api`, `workflow`, `extraction`, `checks`, `rules`, `inference` |
+| `src/remboursement/` | `api`, `workflow`, `extraction`, `checks`, `rules`, `inference` |
 | `ui/` | Interface du gestionnaire |
 | `scripts/` | Installation, chargement des données, ligne de commande, mesures |
 | `migrations/`, `db/` | Tables et rôles PostgreSQL |
@@ -81,8 +81,8 @@ Les mesures ont été faites avec un GPU de 8 Go. Les ports 5432, 5433, 8000 et 
 ## Installation
 
 ```bash
-git clone https://github.com/SeritiAymen/enterprise-data-copilot.git
-cd enterprise-data-copilot
+git clone https://github.com/SeritiAymen/assistant-remboursement.git
+cd assistant-remboursement
 ./scripts/installer.sh
 ```
 
@@ -119,15 +119,15 @@ chmod 600 .env
 
 ```bash
 docker compose up -d db-dev db-test
-docker compose exec db-dev pg_isready -U edc_admin
-docker compose exec db-test pg_isready -U edc_admin
+docker compose exec db-dev pg_isready -U remb_admin
+docker compose exec db-test pg_isready -U remb_admin
 ```
 
 **3. Rôles.** `migrateur` crée les tables ; `app`, utilisé par l'application, lit et écrit les données.
 
 ```bash
-docker compose exec -T db-dev psql -U edc_admin -d edc_dev -v ON_ERROR_STOP=1 < db/roles.sql
-docker compose exec db-dev psql -U edc_admin -d edc_dev
+docker compose exec -T db-dev psql -U remb_admin -d remb_dev -v ON_ERROR_STOP=1 < db/roles.sql
+docker compose exec db-dev psql -U remb_admin -d remb_dev
 ```
 
 Dans `psql`, saisir les mots de passe du fichier `.env` :
@@ -138,7 +138,7 @@ Dans `psql`, saisir les mots de passe du fichier `.env` :
 \q
 ```
 
-Recommencer avec `db-test` et `edc_test`.
+Recommencer avec `db-test` et `remb_test`.
 
 **4. Tables et données.**
 
@@ -164,16 +164,16 @@ Lire la proposition avec `voir` avant de décider. Un motif (`--motif`) est obli
 
 ### Avec l'API et l'interface
 
-Créer d'abord le gestionnaire `G001` (première commande ci-dessus). Son jeton est dans la ligne `EDC_JETONS` de `.env`. Si la ligne est absente, l'ajouter avec un jeton (`openssl rand -hex 16`) ; plusieurs gestionnaires se séparent par des virgules :
+Créer d'abord le gestionnaire `G001` (première commande ci-dessus). Son jeton est dans la ligne `REMB_JETONS` de `.env`. Si la ligne est absente, l'ajouter avec un jeton (`openssl rand -hex 16`) ; plusieurs gestionnaires se séparent par des virgules :
 
 ```
-EDC_JETONS=G001:<jeton>,G002:<jeton>
+REMB_JETONS=G001:<jeton>,G002:<jeton>
 ```
 
 Puis, dans deux terminaux :
 
 ```bash
-uv run --env-file .env uvicorn edc.api.app:app
+uv run --env-file .env uvicorn remboursement.api.app:app
 ```
 
 ```bash
@@ -203,7 +203,7 @@ docker compose --profile app up -d --build api ui
 docker compose --profile app logs api
 ```
 
-- Mêmes adresses. Autres ports : `EDC_PORT_API` et `EDC_PORT_UI`.
+- Mêmes adresses. Autres ports : `REMB_PORT_API` et `REMB_PORT_UI`.
 - Nommer `api ui` évite de démarrer aussi la base de recette.
 - Entre conteneurs, la base s'appelle `db-dev` ; Ollama, resté sur le poste, `host.docker.internal`.
 - Les PDF déposés sont dans le volume `depots`, et non dans `data/depots/`.

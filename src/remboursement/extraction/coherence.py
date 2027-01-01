@@ -3,7 +3,7 @@ from decimal import Decimal
 
 from num2words import num2words
 
-from edc.extraction.models import Justificatif
+from remboursement.extraction.models import Justificatif
 
 MENTION_AJOUTEE = "mention ajoutée à vérifier par gestionnaire"
 

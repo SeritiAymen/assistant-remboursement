@@ -5,7 +5,7 @@ import httpx
 import pydantic
 from pydantic import BaseModel
 
-from edc.inference.errors import (
+from remboursement.inference.errors import (
     InvalidOutputError,
     ProviderUnavailableError,
     TemporaryError,
@@ -20,7 +20,7 @@ class OllamaProvider:
         self, instructions: str, data: str, schema: type[T]
     ) -> T:
         json_schema = schema.model_json_schema()
-        adresse = os.environ.get("EDC_OLLAMA", "http://localhost:11434")
+        adresse = os.environ.get("REMB_OLLAMA", "http://localhost:11434")
         try:
             response = httpx.post(
                 f"{adresse}/api/chat",

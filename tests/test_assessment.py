@@ -3,8 +3,8 @@ from decimal import Decimal
 
 import pytest
 
-from edc.rules.pricing import load_pricing
-from edc.workflow.assessment import instruire
+from remboursement.rules.pricing import load_pricing
+from remboursement.workflow.assessment import instruire
 
 
 def instruire_seance(session, adherent_id="T001", date_soins=date(2026, 3, 2)):

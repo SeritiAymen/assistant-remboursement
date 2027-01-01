@@ -6,12 +6,12 @@ import httpx
 import pytest
 from pydantic import BaseModel
 
-from edc.inference.errors import (
+from remboursement.inference.errors import (
     InvalidOutputError,
     ProviderUnavailableError,
     TemporaryError,
 )
-from edc.inference.ollama import OllamaProvider
+from remboursement.inference.ollama import OllamaProvider
 
 
 class Answer(BaseModel):
@@ -85,9 +85,9 @@ def test_les_pannes_deviennent_des_erreurs_typees(monkeypatch, outcome, expected
 )
 def test_adresse_reglable(monkeypatch, variable, attendue):
     if variable is None:
-        monkeypatch.delenv("EDC_OLLAMA", raising=False)
+        monkeypatch.delenv("REMB_OLLAMA", raising=False)
     else:
-        monkeypatch.setenv("EDC_OLLAMA", variable)
+        monkeypatch.setenv("REMB_OLLAMA", variable)
     urls = []
 
     def fake_post(url, **kwargs):

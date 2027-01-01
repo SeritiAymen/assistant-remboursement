@@ -4,19 +4,19 @@ from pathlib import Path
 
 from sqlalchemy.orm import Session
 
-from edc.checks.referential import trouver_adherent, trouver_praticien
-from edc.extraction.coherence import (
+from remboursement.checks.referential import trouver_adherent, trouver_praticien
+from remboursement.extraction.coherence import (
     MENTION_AJOUTEE,
     check_consistency,
     check_presence,
     ligne_inconnue,
 )
-from edc.extraction.extract import ExtractionError
-from edc.extraction.models import Justificatif
-from edc.extraction.reader import read_text
-from edc.rules.pricing import Pricing
-from edc.workflow.assessment import Assessment, instruire
-from edc.workflow.states import EtatDossier, changer_etat
+from remboursement.extraction.extract import ExtractionError
+from remboursement.extraction.models import Justificatif
+from remboursement.extraction.reader import read_text
+from remboursement.rules.pricing import Pricing
+from remboursement.workflow.assessment import Assessment, instruire
+from remboursement.workflow.states import EtatDossier, changer_etat
 
 
 @dataclass(frozen=True)

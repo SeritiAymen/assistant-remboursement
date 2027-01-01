@@ -11,13 +11,13 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
-from edc.checks.eligibility import evaluer
-from edc.checks.models import Adherent, Base, Remboursement
-from edc.checks.referential import trouver_praticien
-from edc.rules.pricing import Pricing, compute_reimbursement
-from edc.workflow.enregistrement import Proposition
-from edc.workflow.journal import ConflictError, Dossier, transition
-from edc.workflow.states import EtatDossier
+from remboursement.checks.eligibility import evaluer
+from remboursement.checks.models import Adherent, Base, Remboursement
+from remboursement.checks.referential import trouver_praticien
+from remboursement.rules.pricing import Pricing, compute_reimbursement
+from remboursement.workflow.enregistrement import Proposition
+from remboursement.workflow.journal import ConflictError, Dossier, transition
+from remboursement.workflow.states import EtatDossier
 
 DECISIONS = (
     EtatDossier.VALIDE,

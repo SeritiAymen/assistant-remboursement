@@ -20,8 +20,8 @@ from sqlalchemy import URL, create_engine, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from edc.api.auth import get_acteur
-from edc.workflow.instruction import (
+from remboursement.api.auth import get_acteur
+from remboursement.workflow.instruction import (
     Justificatif,
     ModeleIndisponibleError,
     decider_dossier,
@@ -30,16 +30,16 @@ from edc.workflow.instruction import (
     instruire_dossier,
     montant_annonce,
 )
-from edc.workflow.journal import ConflictError, Dossier
-from edc.workflow.states import EtatDossier
-from edc.workflow.validation import (
+from remboursement.workflow.journal import ConflictError, Dossier
+from remboursement.workflow.states import EtatDossier
+from remboursement.workflow.validation import (
     DecisionError,
     HabilitationError,
     Paiement,
     derniere_proposition,
 )
 
-app = FastAPI(title="Enterprise Data Copilot")
+app = FastAPI(title="Assistant de remboursement")
 
 DEPOT = Path("data/depots")  # relatif à la racine du projet
 
@@ -68,7 +68,7 @@ def get_engine():
         password=os.environ["DB_DEV_APP_PASSWORD"],
         host=os.environ["DB_HOST"],
         port=5432,
-        database="edc_dev",
+        database="remb_dev",
     )
     return create_engine(url)
 

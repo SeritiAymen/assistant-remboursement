@@ -2,11 +2,15 @@ import time
 from collections.abc import Callable
 from pathlib import Path
 
-from edc.extraction.models import Justificatif
-from edc.extraction.reader import read_text
-from edc.inference.errors import InferenceError, InvalidOutputError, TemporaryError
-from edc.inference.ollama import OllamaProvider
-from edc.inference.provider import Provider
+from remboursement.extraction.models import Justificatif
+from remboursement.extraction.reader import read_text
+from remboursement.inference.errors import (
+    InferenceError,
+    InvalidOutputError,
+    TemporaryError,
+)
+from remboursement.inference.ollama import OllamaProvider
+from remboursement.inference.provider import Provider
 
 INSTRUCTIONS = """Tu dois extraire les informations de ce justificatif de soins et remplir strictement le schéma JSON fourni, sans ajouter d'autre champ.
 

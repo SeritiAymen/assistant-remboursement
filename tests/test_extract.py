@@ -2,8 +2,8 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from edc.extraction.extract import extract
-from edc.inference.fake import FakeProvider
+from remboursement.extraction.extract import extract
+from remboursement.inference.fake import FakeProvider
 
 
 def test_extract():

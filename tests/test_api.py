@@ -5,11 +5,11 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 from test_validation import JUSTIFICATIF, SOURCE, ajouter_praticien, instruire
 
-from edc.api import app as api
-from edc.checks.models import Praticien
-from edc.extraction.extract import ExtractionError
-from edc.workflow import pipeline
-from edc.workflow.validation import Utilisateur
+from remboursement.api import app as api
+from remboursement.checks.models import Praticien
+from remboursement.extraction.extract import ExtractionError
+from remboursement.workflow import pipeline
+from remboursement.workflow.validation import Utilisateur
 
 PDF = SOURCE.read_bytes()
 GESTIONNAIRE = {"Authorization": "Bearer jeton-g001"}
@@ -26,7 +26,7 @@ Total payé : 50,00 € (cinquante euros)"""
 
 @pytest.fixture
 def client(session, monkeypatch, tmp_path):
-    monkeypatch.setenv("EDC_JETONS", "G001:jeton-g001,L001:jeton-l001")
+    monkeypatch.setenv("REMB_JETONS", "G001:jeton-g001,L001:jeton-l001")
     monkeypatch.setattr(api, "DEPOT", tmp_path)
     monkeypatch.setattr(pipeline, "read_text", lambda path: TEXTE)
     session.add_all(

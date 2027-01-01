@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from edc.extraction.coherence import ligne_inconnue
-from edc.extraction.reader import read_text
+from remboursement.extraction.coherence import ligne_inconnue
+from remboursement.extraction.reader import read_text
 
 ROOT = Path(__file__).parents[1]
 spec = importlib.util.spec_from_file_location(

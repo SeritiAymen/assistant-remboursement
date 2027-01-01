@@ -13,7 +13,7 @@ from pathlib import Path
 from sqlalchemy import URL, create_engine, func, select
 from sqlalchemy.orm import Session
 
-from edc.checks.models import Adherent, Praticien, Remboursement
+from remboursement.checks.models import Adherent, Praticien, Remboursement
 
 DATA = Path(__file__).parents[1] / "data" / "referentiel"
 
@@ -72,7 +72,7 @@ def main():
         password=os.environ["DB_DEV_APP_PASSWORD"],
         host=os.environ["DB_HOST"],
         port=5432,
-        database="edc_dev",
+        database="remb_dev",
     )
     # `begin` : une seule transaction, annulée en entier à la moindre erreur
     with Session(create_engine(url)) as session, session.begin():

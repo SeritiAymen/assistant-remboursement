@@ -3,7 +3,7 @@ from datetime import date
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from edc.checks.models import Remboursement
+from remboursement.checks.models import Remboursement
 
 
 def compter_seances(session: Session, adherent_id: str, date_soins: date) -> int:

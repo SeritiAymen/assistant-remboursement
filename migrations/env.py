@@ -17,7 +17,7 @@ url = URL.create(
     password=os.environ[f"DB_{env.upper()}_MIGRATEUR_PASSWORD"],
     host=os.environ["DB_HOST"],
     port=PORTS[env],
-    database=f"edc_{env}",
+    database=f"remb_{env}",
 )
 
 with create_engine(url, poolclass=pool.NullPool).connect() as connection:

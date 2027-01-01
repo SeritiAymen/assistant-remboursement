@@ -2,8 +2,8 @@ from datetime import date
 
 import pytest
 
-from edc.rules.pricing import load_pricing
-from edc.workflow.citations import citer
+from remboursement.rules.pricing import load_pricing
+from remboursement.workflow.citations import citer
 
 
 @pytest.mark.parametrize(
