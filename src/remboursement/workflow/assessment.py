@@ -4,10 +4,10 @@ from decimal import Decimal
 
 from sqlalchemy.orm import Session
 
-from edc.checks.eligibility import Decision, evaluer
-from edc.checks.models import Adherent
-from edc.rules.pricing import Pricing, compute_reimbursement
-from edc.workflow.citations import citer
+from remboursement.checks.eligibility import Decision, evaluer
+from remboursement.checks.models import Adherent
+from remboursement.rules.pricing import Pricing, compute_reimbursement
+from remboursement.workflow.citations import citer
 
 
 @dataclass(frozen=True)

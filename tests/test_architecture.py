@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).parents[1] / "src" / "edc"
+ROOT = Path(__file__).parents[1] / "src" / "remboursement"
 
 # module : ce qu'il a le droit d'importer
 ALLOWED = {
@@ -19,14 +19,14 @@ ALLOWED = {
 
 
 def imported_modules(source):
-    """Modules de `edc` importés par un code source."""
+    """Modules de `remboursement` importés par un code source."""
     names = []
     for node in ast.walk(ast.parse(source)):
         if isinstance(node, ast.Import):
             names += [alias.name for alias in node.names]
         elif isinstance(node, ast.ImportFrom) and node.level == 0:
             names += [f"{node.module}.{alias.name}" for alias in node.names]
-    return {n.split(".")[1] for n in names if n.startswith("edc.")}
+    return {n.split(".")[1] for n in names if n.startswith("remboursement.")}
 
 
 @pytest.mark.parametrize("module", ALLOWED)

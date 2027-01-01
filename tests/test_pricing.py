@@ -4,7 +4,11 @@ from decimal import Decimal
 
 import pytest
 
-from edc.rules.pricing import PRICING_FILE, compute_reimbursement, load_pricing
+from remboursement.rules.pricing import (
+    PRICING_FILE,
+    compute_reimbursement,
+    load_pricing,
+)
 
 
 @pytest.mark.parametrize(

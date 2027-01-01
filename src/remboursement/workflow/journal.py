@@ -9,8 +9,8 @@ from datetime import datetime
 from sqlalchemy import DateTime, ForeignKey, func, select, update
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
-from edc.checks.models import Base
-from edc.workflow.states import EtatDossier, changer_etat
+from remboursement.checks.models import Base
+from remboursement.workflow.states import EtatDossier, changer_etat
 
 
 class Dossier(Base):

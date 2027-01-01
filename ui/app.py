@@ -5,7 +5,7 @@ import os
 import httpx
 import streamlit as st
 
-API = os.environ.get("EDC_API", "http://127.0.0.1:8000")
+API = os.environ.get("REMB_API", "http://127.0.0.1:8000")
 DELAI = 920  # secondes : une extraction peut demander trois appels au modèle
 DECISIONS = ["VALIDE", "REJETE", "CLOTURE_SANS_SUITE"]
 

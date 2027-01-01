@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from pypdf import PdfWriter
 
-from edc.extraction.reader import EmptyDocumentError, read_text
+from remboursement.extraction.reader import EmptyDocumentError, read_text
 
 
 def test_read_text():

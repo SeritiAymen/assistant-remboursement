@@ -2,7 +2,7 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 
-from edc.workflow.states import EtatDossier
+from remboursement.workflow.states import EtatDossier
 
 
 @pytest.mark.parametrize("etat", EtatDossier)

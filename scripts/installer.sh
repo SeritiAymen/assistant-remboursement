@@ -11,12 +11,12 @@ if [ ! -f .env ]; then
     echo "DB_HOST=127.0.0.1"
     # recette n'est pas démarrée ici, mais « docker compose up » la lancerait : il lui faut un mot de passe
     for E in DEV TEST RECETTE; do
-      echo "DB_${E}_ADMIN_USER=edc_admin"
+      echo "DB_${E}_ADMIN_USER=remb_admin"
       for R in ADMIN MIGRATEUR APP; do
         echo "DB_${E}_${R}_PASSWORD=$(openssl rand -hex 24)"
       done
     done
-    echo "EDC_JETONS=G001:$(openssl rand -hex 16)"
+    echo "REMB_JETONS=G001:$(openssl rand -hex 16)"
   ) > .env
   echo ".env créé"
 fi
@@ -35,9 +35,9 @@ docker compose up -d db-dev db-test
 
 for env in dev test; do
   E=${env^^}
-  psql=(docker compose exec -T "db-$env" psql -U edc_admin -d "edc_$env" -v ON_ERROR_STOP=1 -q)
+  psql=(docker compose exec -T "db-$env" psql -U remb_admin -d "remb_$env" -v ON_ERROR_STOP=1 -q)
 
-  until docker compose exec -T "db-$env" pg_isready -q -h 127.0.0.1 -U edc_admin; do sleep 1; done
+  until docker compose exec -T "db-$env" pg_isready -q -h 127.0.0.1 -U remb_admin; do sleep 1; done
 
   # 3. Rôles, puis leurs mots de passe (envoyés par l'entrée standard, pas en argument)
   if [ -z "$("${psql[@]}" -tAc "select 1 from pg_roles where rolname = 'migrateur'")" ]; then

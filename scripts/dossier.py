@@ -19,12 +19,12 @@ from sqlalchemy import URL, create_engine, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from edc.rules.pricing import load_pricing
-from edc.workflow.instruction import MODELE, extraire_local
-from edc.workflow.instruction import instruire_dossier as instruire
-from edc.workflow.journal import Audit, ConflictError, Dossier
-from edc.workflow.states import EtatDossier
-from edc.workflow.validation import (
+from remboursement.rules.pricing import load_pricing
+from remboursement.workflow.instruction import MODELE, extraire_local
+from remboursement.workflow.instruction import instruire_dossier as instruire
+from remboursement.workflow.journal import Audit, ConflictError, Dossier
+from remboursement.workflow.states import EtatDossier
+from remboursement.workflow.validation import (
     DECISIONS,
     DecisionError,
     Paiement,
@@ -94,7 +94,7 @@ def main():
         password=os.environ["DB_DEV_APP_PASSWORD"],
         host=os.environ["DB_HOST"],
         port=5432,
-        database="edc_dev",
+        database="remb_dev",
     )
     try:
         # `begin` : une seule transaction, annulée en entier à la moindre erreur

@@ -16,7 +16,7 @@ from alembic.config import Config
 from sqlalchemy import URL, create_engine
 from sqlalchemy.orm import Session
 
-from edc.checks.models import Adherent, Praticien, Remboursement
+from remboursement.checks.models import Adherent, Praticien, Remboursement
 
 ROOT = Path(__file__).parents[1]
 
@@ -34,7 +34,7 @@ def engine():
         password=os.environ["DB_TEST_MIGRATEUR_PASSWORD"],
         host=os.environ["DB_HOST"],
         port=5433,
-        database="edc_test",
+        database="remb_test",
     )
     engine = create_engine(url)
     yield engine

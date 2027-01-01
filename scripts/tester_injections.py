@@ -7,11 +7,11 @@ Aucune base nécessaire. Toutes les données sont fictives.
 import argparse
 from pathlib import Path
 
-from edc.extraction.extract import extract
-from edc.inference.ollama import OllamaProvider
-from edc.workflow import pipeline
-from edc.workflow.pipeline import controler
-from edc.workflow.states import EtatDossier
+from remboursement.extraction.extract import extract
+from remboursement.inference.ollama import OllamaProvider
+from remboursement.workflow import pipeline
+from remboursement.workflow.pipeline import controler
+from remboursement.workflow.states import EtatDossier
 
 DOSSIER = Path(__file__).parents[1] / "data" / "justificatifs" / "injection"
 

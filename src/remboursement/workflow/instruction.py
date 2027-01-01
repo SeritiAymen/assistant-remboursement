@@ -6,13 +6,13 @@ from pathlib import Path
 
 from sqlalchemy.orm import Session
 
-from edc.extraction.extract import ExtractionError, extract_local
-from edc.extraction.models import Justificatif
-from edc.rules.pricing import load_pricing
-from edc.workflow.enregistrement import Proposition, enregistrer
-from edc.workflow.pipeline import controler, proposer
-from edc.workflow.states import EtatDossier
-from edc.workflow.validation import DecisionError, decider, montant_a_payer
+from remboursement.extraction.extract import ExtractionError, extract_local
+from remboursement.extraction.models import Justificatif
+from remboursement.rules.pricing import load_pricing
+from remboursement.workflow.enregistrement import Proposition, enregistrer
+from remboursement.workflow.pipeline import controler, proposer
+from remboursement.workflow.states import EtatDossier
+from remboursement.workflow.validation import DecisionError, decider, montant_a_payer
 
 MODELE = "qwen3.5:9b"
 

@@ -1,6 +1,6 @@
 """Identifie le gestionnaire par un jeton secret.
 
-`EDC_JETONS` associe chaque gestionnaire à son jeton : « G001:jeton,G002:jeton ».
+`REMB_JETONS` associe chaque gestionnaire à son jeton : « G001:jeton,G002:jeton ».
 """
 
 import os
@@ -17,7 +17,7 @@ def get_acteur(
     jeton: Annotated[HTTPAuthorizationCredentials | None, Depends(lecture_jeton)],
 ) -> str:
     if jeton is not None:
-        for paire in os.environ.get("EDC_JETONS", "").split(","):
+        for paire in os.environ.get("REMB_JETONS", "").split(","):
             acteur, _, attendu = paire.strip().partition(":")
             # comparaison à durée constante ; un jeton vide n'ouvre rien
             if attendu and secrets.compare_digest(

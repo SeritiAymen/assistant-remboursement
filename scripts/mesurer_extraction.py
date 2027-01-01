@@ -15,10 +15,10 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from edc.extraction.coherence import check_consistency, check_presence
-from edc.extraction.extract import INSTRUCTIONS, extract
-from edc.extraction.reader import read_text
-from edc.inference.ollama import OllamaProvider
+from remboursement.extraction.coherence import check_consistency, check_presence
+from remboursement.extraction.extract import INSTRUCTIONS, extract
+from remboursement.extraction.reader import read_text
+from remboursement.inference.ollama import OllamaProvider
 
 ROOT = Path(__file__).parents[1]
 CASES = ROOT / "data" / "eval" / "dev_cases.csv"

@@ -2,15 +2,15 @@ from pathlib import Path
 
 import pytest
 
-from edc.extraction import extract as module_extract
-from edc.extraction.extract import ESSAIS, ExtractionError, extract
-from edc.inference.errors import (
+from remboursement.extraction import extract as module_extract
+from remboursement.extraction.extract import ESSAIS, ExtractionError, extract
+from remboursement.inference.errors import (
     InvalidOutputError,
     ProviderUnavailableError,
     TemporaryError,
 )
-from edc.workflow.pipeline import controler
-from edc.workflow.states import EtatDossier
+from remboursement.workflow.pipeline import controler
+from remboursement.workflow.states import EtatDossier
 
 PDF = Path("data/justificatifs/dev/D01.pdf")
 

@@ -2,13 +2,13 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from edc.checks.models import Praticien
-from edc.extraction.extract import extract
-from edc.extraction.models import Justificatif
-from edc.inference.fake import FakeProvider
-from edc.rules.pricing import load_pricing
-from edc.workflow.pipeline import Resultat, controler, proposer
-from edc.workflow.states import EtatDossier
+from remboursement.checks.models import Praticien
+from remboursement.extraction.extract import extract
+from remboursement.extraction.models import Justificatif
+from remboursement.inference.fake import FakeProvider
+from remboursement.rules.pricing import load_pricing
+from remboursement.workflow.pipeline import Resultat, controler, proposer
+from remboursement.workflow.states import EtatDossier
 
 
 def controler_facture(cas, **champs):

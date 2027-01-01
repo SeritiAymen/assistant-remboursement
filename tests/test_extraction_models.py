@@ -4,7 +4,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from edc.extraction.models import Justificatif
+from remboursement.extraction.models import Justificatif
 
 
 def test_healthy_model():

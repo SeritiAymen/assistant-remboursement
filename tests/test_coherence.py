@@ -1,8 +1,8 @@
 from datetime import date
 from decimal import Decimal
 
-from edc.extraction.coherence import check_consistency, check_presence
-from edc.extraction.models import Justificatif
+from remboursement.extraction.coherence import check_consistency, check_presence
+from remboursement.extraction.models import Justificatif
 
 sain = Justificatif(
     praticien_nom="Eden Marchal",

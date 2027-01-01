@@ -9,11 +9,11 @@ from sqlalchemy import DateTime, ForeignKey, Numeric, func
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
-from edc.checks.models import Base
-from edc.rules.pricing import Pricing, find_version
-from edc.workflow.journal import creer_dossier, transition
-from edc.workflow.pipeline import Resultat
-from edc.workflow.states import EtatDossier
+from remboursement.checks.models import Base
+from remboursement.rules.pricing import Pricing, find_version
+from remboursement.workflow.journal import creer_dossier, transition
+from remboursement.workflow.pipeline import Resultat
+from remboursement.workflow.states import EtatDossier
 
 # Étapes à rejouer depuis RECU, selon l'état final du résultat.
 CHEMINS = {

@@ -3,9 +3,9 @@ from datetime import date
 
 from sqlalchemy.orm import Session
 
-from edc.checks.history import chercher_doublon, compter_seances
-from edc.checks.models import Adherent, Praticien
-from edc.rules.pricing import Pricing, find_version
+from remboursement.checks.history import chercher_doublon, compter_seances
+from remboursement.checks.models import Adherent, Praticien
+from remboursement.rules.pricing import Pricing, find_version
 
 
 @dataclass(frozen=True)

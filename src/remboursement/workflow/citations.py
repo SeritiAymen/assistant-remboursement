@@ -1,9 +1,9 @@
 from datetime import date
 from pathlib import Path
 
-from edc.extraction.reader import read_text
-from edc.rules.contracts import decouper_par_article
-from edc.rules.pricing import Pricing, find_version
+from remboursement.extraction.reader import read_text
+from remboursement.rules.contracts import decouper_par_article
+from remboursement.rules.pricing import Pricing, find_version
 
 CONTRACTS_PATH = Path(__file__).parents[3] / "data" / "contracts"
 

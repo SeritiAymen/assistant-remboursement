@@ -6,14 +6,14 @@ import pytest
 from sqlalchemy import select, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 
-from edc.checks.models import Praticien
-from edc.extraction.models import Justificatif
-from edc.rules.pricing import load_pricing
-from edc.workflow import enregistrement
-from edc.workflow.enregistrement import Proposition, enregistrer
-from edc.workflow.journal import Audit, Dossier
-from edc.workflow.pipeline import Resultat, proposer
-from edc.workflow.states import EtatDossier
+from remboursement.checks.models import Praticien
+from remboursement.extraction.models import Justificatif
+from remboursement.rules.pricing import load_pricing
+from remboursement.workflow import enregistrement
+from remboursement.workflow.enregistrement import Proposition, enregistrer
+from remboursement.workflow.journal import Audit, Dossier
+from remboursement.workflow.pipeline import Resultat, proposer
+from remboursement.workflow.states import EtatDossier
 
 SOURCE = Path("data/justificatifs/dev/D01.pdf")
 

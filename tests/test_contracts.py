@@ -1,6 +1,6 @@
 import pytest
 
-from edc.rules.contracts import decouper_par_article
+from remboursement.rules.contracts import decouper_par_article
 
 
 def test_decoupage_normal():

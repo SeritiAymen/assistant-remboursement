@@ -2,7 +2,7 @@
 
 from datetime import date
 
-from edc.checks.history import chercher_doublon, compter_seances
+from remboursement.checks.history import chercher_doublon, compter_seances
 
 
 def test_compte_une_seance_de_la_meme_annee(session, ajouter_remboursement):
